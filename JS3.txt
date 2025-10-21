@@ -1,0 +1,190 @@
+1. Explain what the forEach method does in JavaScript arrays and write code
+   that uses forEach to display each student's name from an array of student objects to the
+   console.
+   // Array of student objects
+   const students = [
+   { name: "Rahul", age: 20 },
+   { name: "Priya", age: 19 },
+   { name: "Amit", age: 21 },
+   { name: "Sneha", age: 20 }
+   ];
+
+-> The forEach() method is used to iterate over an array. It executes a provided function once for each array element. It takes a callback function that commonly receives two parameter: the current element and the index of the current element. Unlike other loops it does not return a value.
+
+#   const students = [
+        { name: "Rahul", age: 20 },
+        { name: "Priya", age: 19 },
+        { name: "Amit", age: 21 },
+        { name: "Sneha", age: 20 }
+    ];
+    students.forEach((idx)=>{
+        console.log(idx.name);
+    });
+
+2. You have an array of product prices in rupees. Write code using the map
+   method to create a new array that contains the same prices but with 18% GST added to
+   each price.
+   const originalPrices = [100, 250, 500, 750, 1000];
+
+->  const originalPrices = [100, 250, 500, 750, 1000];
+    const gstPrice = originalPrices.map((num)=>{
+        return num+(0.18*num);  // as we are using curly braces we have to use return keyword
+    });
+    console.log(gstPrice);
+
+3.  A school wants to find all students who scored more than 80 marks in their
+    exam. The following code has an error that prevents it from working correctly. Fix the
+    code and explain what was wrong.
+    const students = [
+    { name: "Raj", marks: 85 },
+    { name: "Sita", marks: 92 },
+    { name: "Vikram", marks: 78 },
+    { name: "Meera", marks: 88 }
+    ];
+    const topStudents = students.filter(student => {
+    student.marks > 80;
+    });
+
+->  The correct code is below.
+    const students = [
+        { name: "Raj", marks: 85 },
+        { name: "Sita", marks: 92 },
+        { name: "Vikram", marks: 78 },
+        { name: "Meera", marks: 88 }
+    ];
+    const topStudents = students.filter(student => {
+        return student.marks > 80;
+    });
+    console.log(topStudents);
+
+# In the given code two things were missing. First 'return' keyword in the callback function, when we use curly braces in arrow function we need to use return keyword explicitly. And the second one is there was no console statement in given code for printing the new array topStudents. 
+
+4. Write code using the find method to locate a book with the title "Harry
+   Potter" from an array of book objects. If the book is found, display its author name,
+   otherwise display "Book not found".
+   // Array of book objects
+   const books = [
+   { title: "Gitanjali", author: "Rabindranath Tagore" },
+   { title: "Harry Potter", author: "J.K. Rowling" },
+   { title: "The God of Small Things", author: "Arundhati Roy" },
+   { title: "Midnight's Children", author: "Salman Rushdie" }
+   ];
+
+->  const books = [
+        { title: "Gitanjali", author: "Rabindranath Tagore" },
+        { title: "Harry Potter", author: "J.K. Rowling" },
+        { title: "The God of Small Things", author: "Arundhati Roy" },
+        { title: "Midnight's Children", author: "Salman Rushdie" }
+    ];
+    const authorName = books.find(author=>author.title==="Harry Potter");
+    if(authorName===undefined){
+        console.log("Book not found");
+    }
+    else{
+        console.log(authorName.author);
+    }
+
+5.  Explain how the sort method works in JavaScript and write code to sort an
+    array of employee objects by their salary in descending order (highest salary first).
+    // Array of employee objects
+    const employees = [
+    { name: "Rajesh", salary: 45000 },
+    { name: "Priya", salary: 55000 },
+    { name: "Amit", salary: 40000 },
+    { name: "Kavya", salary: 60000 }
+    ];
+
+-> The sort() method is used to sort the elements of an array in place. This is an in-place algorithm means the original array is modified here.The default sorting works in lexicographical order.The callback function takes two arguments: first element and second element.If no callback is provided, the array will be sorted as strings by default.
+
+# const employees = [
+    { name: "Rajesh", salary: 45000 },
+    { name: "Priya", salary: 55000 },
+    { name: "Amit", salary: 40000 },
+    { name: "Kavya", salary: 60000 }
+];
+employees.sort((a,b)=>b.salary-a.salary);
+console.log(employees);
+
+6.  Write code using the reduce method to calculate the total value of all items
+    in a shopping cart. Each item has a price and quantity. Also find the most expensive
+    single item in the cart.
+    // Shopping cart with items
+    const cart = [
+    { name: "Laptop", price: 50000, quantity: 1 },
+    { name: "Mouse", price: 500, quantity: 2 },
+    { name: "Keyboard", price: 1500, quantity: 1 },
+    { name: "Monitor", price: 15000, quantity: 1 }
+    ];
+
+-> const cart = [
+    { name: "Laptop", price: 50000, quantity: 1 },
+    { name: "Mouse", price: 500, quantity: 2 },
+    { name: "Keyboard", price: 1500, quantity: 1 },
+    { name: "Monitor", price: 15000, quantity: 1 }
+];
+const total = cart.reduce((acc,curr)=>{
+    return acc+(curr.price*curr.quantity);
+},0);
+console.log(total);
+
+// most expensive single item
+cart.sort((a,b)=>a.price-b.price);
+const expensiveItem = cart.findLast(num=>num);
+console.log(expensiveItem);
+
+7. Explain what array destructuring is and write code that extracts the first
+   two colors from an array of colors into separate variables using destructuring.
+   // Array of colors
+   const colors = ["red", "blue", "green", "yellow", "purple"];
+
+-> Array destructuring refers to dismantling or disassembling an array into individual variables. It is also known as unpacking. Here they extract values and assign them into new variables without changing the original structure.
+
+# const colors = ["red", "blue", "green", "yellow", "purple"];
+  const [a,b] = colors;
+  console.log(a,b);
+
+8. You have a student object with name, age, and marks properties. Write
+   code using object destructuring to extract these values into separate variables and   also
+   rename the marks property to score while destructuring.
+   // Student object
+   const student = {
+   name: "Arjun",
+   age: 20,
+   marks: 85,
+   city: "Mumbai"
+   };
+
+->  const student = {
+        name: "Arjun",
+        age: 20,
+        marks: 85,
+        city: "Mumbai"
+    };
+    const{name,age,marks:score} = student;
+    console.log(name,age,score);
+
+9. Write a function called calculateTotal that can accept any number of
+   prices as arguments and returns their sum. Use the rest operator to handle the variable
+   number of parameters.
+
+->  const calculateTotal = (...numbers)=>{
+        let sum = 0;
+        for(let i=0;i<numbers.length;i++){
+            sum+=numbers[i];
+        }
+        return sum;
+    };
+    console.log(calculateTotal(7,3,5,2,5));
+
+10. You have two arrays of student names and need to create a new array
+    that contains all students from both arrays. Also, you have two objects representing a
+    student's basic info and marks. Write code using the spread operator to solve both
+    scenarios.
+    const classA = ["Rahul", "Priya", "Amit"];
+    const classB = ["Sneha", "Vikram", "Pooja"];
+
+->  const classA = ["Rahul", "Priya", "Amit"];
+    const classB = ["Sneha", "Vikram", "Pooja"];
+    const newArray = [...classA,...classB];
+    console.log(newArray);
+
